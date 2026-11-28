@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+// The RuneLite the tsps route launches (RSProx's rev-242 bootstrap; see ../README.md).
+def runeLiteVersion = '1.13.7'
+
+repositories {
+    maven { url = 'https://repo.runelite.net' }
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly "net.runelite:client:${runeLiteVersion}"
+
+    testImplementation "net.runelite:client:${runeLiteVersion}"
+    testImplementation 'junit:junit:4.13.2'
+}
+
+group = 'net.tsps'
+version = '1.0'
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+
+test {
+    // No windows from the tests.
+    systemProperty 'java.awt.headless', 'true'
+    // TestPanelConfigTest sets a synthetic KeyEvent's extended key code.
+    jvmArgs '--add-opens=java.desktop/java.awt.event=ALL-UNNAMED'
+}
+
+jar {
+    archiveBaseName = 'tsps-testpanel'
+}

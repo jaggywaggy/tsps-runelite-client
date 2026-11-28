@@ -1,0 +1,4 @@
+# The address of the server, on its own line below: an IP address like 203.0.113.25
+# or a name like play.example.org. Nothing else: no http://, no spaces.
+# (Only if you were told a port other than 43595, add it after a colon: 203.0.113.25:50000)
+100.99.81.19
