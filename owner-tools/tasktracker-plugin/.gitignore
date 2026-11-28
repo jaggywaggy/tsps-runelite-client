@@ -1,0 +1,14 @@
+.gradle
+build
+.idea/
+.project
+.settings/
+.classpath
+nbactions.xml
+nb-configuration.xml
+nbproject/
+.run
+bin
+**/FileDataStoreReader.java
+# tsps build: the staged copy of the jar for the friend bundle
+friend-bundle/plugins/*.jar

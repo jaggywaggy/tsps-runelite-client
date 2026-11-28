@@ -31,6 +31,11 @@ Play
    with "Invalid username or password".
 5. To stop, close RuneLite. The black window closes by itself.
 
+Task list
+---------
+After starting, open the "Task Tracker" icon in RuneLite's sidebar. It lists the league's
+tasks and ticks them off as you complete them. Nothing to configure.
+
 If it doesn't work
 ------------------
 - "Java was not found" or "needs Java 21": do step 1 of Set up, then start again.
@@ -57,6 +62,8 @@ What is in here
 ---------------
 rsprox\        RSProx 1.0.5 (MIT licence, rsprox\LICENSE-RSProx.txt), the tool that
                connects RuneLite to a private server
+plugins\       the task list plugin, "TSPS League Tasks": Tasks Tracker (BSD 2-Clause,
+               plugins\LICENSE-TasksTracker.txt) built with the server's own task list
 launch\        the small program start.cmd runs (source in launch\src)
 config\        two small settings files for the game client
 gateway-modulus.txt   the server's public login key (not a secret)

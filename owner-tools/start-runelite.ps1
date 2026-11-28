@@ -11,6 +11,8 @@ so the normal RuneLite install and its profiles in %USERPROFILE%\.runelite are n
           it shows every packet, useful when something looks wrong.
   -NoTestPanel  start RuneLite without the TSPS Test Panel plugin (testpanel-plugin), which is
           otherwise side-loaded at every start when it has been built.
+  -NoTaskTracker  start RuneLite without the TSPS League Tasks plugin (tasktracker-plugin), which
+          is otherwise side-loaded at every start when it has been built.
 #>
 param(
     [string]$Tsps = "X:\Development\tsps",
@@ -18,7 +20,9 @@ param(
     # Do everything except opening RSProx or RuneLite (checks the setup).
     [switch]$NoLaunch,
     # Leave the TSPS Test Panel plugin out of this start.
-    [switch]$NoTestPanel
+    [switch]$NoTestPanel,
+    # Leave the TSPS League Tasks plugin out of this start.
+    [switch]$NoTaskTracker
 )
 $ErrorActionPreference = "Stop"
 $Here = $PSScriptRoot
@@ -145,6 +149,20 @@ if ($NoTestPanel) {
     Write-Host "TSPS Test Panel plugin side-loaded (Ctrl+. in the game opens it)."
 } else {
     Write-Host "TSPS Test Panel plugin not built (testpanel-plugin\gradlew.bat build): starting without it."
+}
+
+# 7. The TSPS League Tasks plugin (tasktracker-plugin: Tasks Tracker with the server's own task
+# list), side-loaded the same way.
+$installedTasks = Join-Path $sideload "tsps-tasktracker.jar"
+$builtTasks = Join-Path $Here "tasktracker-plugin\build\libs\tsps-tasktracker-1.0.jar"
+if ($NoTaskTracker) {
+    if (Test-Path $installedTasks) { Remove-Item -Force $installedTasks }
+} elseif (Test-Path $builtTasks) {
+    New-Item -ItemType Directory -Force $sideload | Out-Null
+    Copy-Item -Force $builtTasks $installedTasks
+    Write-Host "TSPS League Tasks plugin side-loaded (the task list icon in RuneLite's sidebar)."
+} else {
+    Write-Host "TSPS League Tasks plugin not built (tasktracker-plugin\gradlew.bat build): starting without it."
 }
 
 if ($Gui) {

@@ -48,6 +48,12 @@ Both give the same ready-to-run folder, with the server's address already filled
    other name is answered with "Invalid username or password".
 6. To stop, close RuneLite. The black window closes by itself.
 
+## Task list
+
+After starting, open the **Task Tracker** icon in RuneLite's sidebar. It lists the league's
+tasks and ticks them off as you complete them. Nothing to configure. (It is "TSPS League
+Tasks" in RuneLite's plugin list, on by default.)
+
 ## What works in RuneLite, and what doesn't
 
 Works: login, the map, walking, NPCs and other players, interfaces, banks, shops, trade,
@@ -92,6 +98,7 @@ turn it off in RuneLite's plugin list.
 | `gateway-modulus.txt` | the server's public login key (not a secret) |
 | `config/` | two small settings files for the game client |
 | `launch/` | the small program `start.cmd` runs (`classes/`, source in `src/`) |
+| `plugins/` | the task list plugin, "TSPS League Tasks": the Plugin Hub's Tasks Tracker (<https://github.com/osrs-reldo/tasks-tracker-plugin>, BSD 2-Clause, `plugins/LICENSE-TasksTracker.txt`) built with the server's own task list; `start.cmd` copies it into `home/` at each start |
 | `rsprox/` | RSProx 1.0.5 (MIT licence, `rsprox/LICENSE-RSProx.txt`), the tool that connects RuneLite to a private server |
 | `home/` | created on first start: RuneLite's own files for this server (not in git) |
 | `owner-tools/` | **not needed to play**: see below |
@@ -103,8 +110,9 @@ You don't need any of this to play.
 - The launcher: `launch/src/FriendLaunch.java`, compiled with
   `javac -cp "rsprox/lib/*" -d launch/classes launch/src/FriendLaunch.java` (JDK 21).
 - `owner-tools/` holds the owner's own launcher (`start-runelite.ps1`,
-  `launch/src/TspsLaunch.java`) and the source of his test-panel RuneLite plugin
-  (`testpanel-plugin/`, built with its Gradle wrapper). They expect the server project
+  `launch/src/TspsLaunch.java`), the source of his test-panel RuneLite plugin
+  (`testpanel-plugin/`) and of the task list plugin (`tasktracker-plugin/`), each built with
+  its Gradle wrapper. They expect the server project
   beside them and are for running the server's side; `owner-tools/README.md` explains them.
 - The server itself is a separate private repository,
   <https://github.com/jaggywaggy/tsps-raging-echoes> (you need to be invited to it). Its

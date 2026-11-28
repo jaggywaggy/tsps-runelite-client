@@ -1,0 +1,54 @@
+plugins {
+	id 'java'
+	id 'checkstyle'
+}
+
+checkstyle {
+	configFile = file("${rootDir}/config/checkstyle/checkstyle.xml")
+	toolVersion = '10.21.4'
+}
+
+// tsps build: built with Gradle 8.11 (JDK 21), which needs no variant pin for checkstyle's Guava
+// (upstream pins org.gradle.jvm.environment here for its Gradle 6.x wrapper).
+
+repositories {
+	mavenLocal()
+	maven {
+		url = 'https://repo.runelite.net'
+	}
+	mavenCentral()
+}
+
+// tsps build: the RuneLite the tsps route launches (RSProx's rev-242 bootstrap; see ../README.md).
+def runeLiteVersion = '1.13.7'
+
+dependencies {
+    compileOnly group: 'net.runelite', name:'client', version: runeLiteVersion
+
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    testImplementation 'junit:junit:4.12'
+    testImplementation group: 'net.runelite', name:'client', version: runeLiteVersion
+    testImplementation group: 'net.runelite', name:'jshell', version: runeLiteVersion
+    testImplementation group: 'com.squareup.okhttp3', name: 'mockwebserver', version: '3.14.9'
+}
+
+group = 'net.reldo'
+version = '1.0-SNAPSHOT'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+
+// tsps build: the side-loaded jar (start-runelite.ps1 copies it), and tests without windows.
+jar {
+    archiveBaseName = 'tsps-tasktracker'
+    archiveVersion = '1.0'
+    from('LICENSE') { into 'META-INF' }
+}
+
+test {
+    systemProperty 'java.awt.headless', 'true'
+}

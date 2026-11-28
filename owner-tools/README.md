@@ -16,7 +16,7 @@ No RuneLite fork was needed.
 `X:\Development\tsps\start-runelite.cmd` (calls `start-runelite.ps1` here). It starts the tsps
 server and the gateway in their own windows if they aren't running, writes the RSProx target
 from the gateway's key, and launches RuneLite. `-Gui` opens the RSProx window instead (target
-`tsps`, client RuneLite, Launch). `-NoLaunch` only checks the setup. `-NoTestPanel` starts RuneLite without the TSPS Test Panel plugin.
+`tsps`, client RuneLite, Launch). `-NoLaunch` only checks the setup. `-NoTestPanel` starts RuneLite without the TSPS Test Panel plugin, `-NoTaskTracker` without the TSPS League Tasks plugin.
 
 ## What is here
 
@@ -27,6 +27,7 @@ from the gateway's key, and launches RuneLite. `-Gui` opens the RSProx window in
 | `rsprox/` | RSProx 1.0.5 jars (`lib/`, not committed) with their `bootstrap.json` hashes and MIT licence |
 | `home/` | `user.home` for RSProx and RuneLite (`home/.runelite`, `home/.rsprox`): the normal `%USERPROFILE%\.runelite` is never used. The client RSProx patches keeps its settings, profiles, cache and side-loaded plugins in `home/.rlcustom`; the RuneLite launcher's jars and logs are in `home/.runelite`. Not committed |
 | `testpanel-plugin/` | the TSPS Test Panel RuneLite plugin (below); its `build/` is not committed |
+| `tasktracker-plugin/` | the TSPS League Tasks RuneLite plugin (below): the Plugin Hub's Tasks Tracker with the server's own task list; its `build/` is not committed |
 | `verify/` | verification tools only, never needed to play: `HiddenRun.cs` (runs a command on a hidden Windows desktop), `VerifyAgent.java` (logs game state and saves screenshots from inside the client), `verify-run.sh`, and a JDK copy without its sound library (`jdk-silent`, not committed) |
 
 ## TSPS Test Panel plugin
@@ -71,6 +72,25 @@ reads the server's files). After those change: `node tools/generate-buttons.js` 
 arguments: the tsps folder, the league type; default the league in `world.local.json`), then build
 again and restart RuneLite.
 
+## TSPS League Tasks plugin
+
+`tasktracker-plugin/` is the Plugin Hub plugin Tasks Tracker (Reldo.net, BSD 2-Clause) built from
+its public source with the server's own Raging Echoes task list inside: a sidebar panel (the
+"Task Tracker" icon) listing the league's 1,589 tasks with search, tier / area / skill / category
+filters, completed and tracked filters, points and counts. A task is ticked off from the
+completion varps the server sends (all of them at login, the changed one as a task completes; the
+panel follows within about 7 seconds). `tasktracker-plugin/TSPS-CHANGES.md` has what was changed
+and how it lines up with the server.
+
+Loaded like the test panel: `start-runelite.ps1` copies
+`tasktracker-plugin/build/libs/tsps-tasktracker-1.0.jar` to
+`home/.rlcustom/sideloaded-plugins/tsps-tasktracker.jar` at every start (`-NoTaskTracker` removes
+it). It is "TSPS League Tasks" in RuneLite's plugin list. Don't install the Hub's own Tasks
+Tracker beside it (they share RuneLite's on/off switch, and the Hub's lists are the real game's).
+
+After the server's task catalog (`league-tasks.json`) changes: `node tools/generate-store.js`,
+then `gradlew.bat --no-daemon build` in `tasktracker-plugin`, and restart RuneLite.
+
 ## Downloads
 
 - RSProx 1.0.5 jars: from `cdn.rsprox.net` (copied from `X:\Development\research\rsprox\tool`, sha256 checked against `bootstrap.json`).
@@ -79,3 +99,5 @@ again and restart RuneLite.
 ## Licences
 
 RSProx is MIT (`rsprox/LICENSE-RSProx.txt`). RuneLite is BSD-2 and is downloaded unmodified.
+Tasks Tracker is BSD 2-Clause (`tasktracker-plugin/LICENSE`, also inside the jar), modified as
+`tasktracker-plugin/TSPS-CHANGES.md` lists.
