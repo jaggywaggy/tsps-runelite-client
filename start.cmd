@@ -17,11 +17,12 @@ if errorlevel 1 (
 )
 rem RuneLite and RSProx keep everything in the "home" folder here, not in your own RuneLite.
 if not exist "%~dp0home" mkdir "%~dp0home"
-rem The league task list plugin (plugins\tsps-tasktracker.jar, "TSPS League Tasks" in RuneLite):
-rem RuneLite loads the jars in home\.rlcustom\sideloaded-plugins when it starts.
-if exist "%~dp0plugins\tsps-tasktracker.jar" (
+rem The server's own RuneLite plugins (plugins\: "TSPS League Tasks", the task list, and
+rem "TSPS Companion", the kill tracker): RuneLite loads the jars in
+rem home\.rlcustom\sideloaded-plugins when it starts.
+if exist "%~dp0plugins\*.jar" (
   if not exist "%~dp0home\.rlcustom\sideloaded-plugins" mkdir "%~dp0home\.rlcustom\sideloaded-plugins"
-  copy /y "%~dp0plugins\tsps-tasktracker.jar" "%~dp0home\.rlcustom\sideloaded-plugins\tsps-tasktracker.jar" >nul
+  copy /y "%~dp0plugins\*.jar" "%~dp0home\.rlcustom\sideloaded-plugins\" >nul
 )
 set JAVA_TOOL_OPTIONS=-Duser.home="%~dp0home"
 java -cp "rsprox\lib\*;launch\classes" FriendLaunch

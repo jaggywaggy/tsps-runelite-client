@@ -31,10 +31,13 @@ Play
    with "Invalid username or password".
 5. To stop, close RuneLite. The black window closes by itself.
 
-Task list
----------
-After starting, open the "Task Tracker" icon in RuneLite's sidebar. It lists the league's
-tasks and ticks them off as you complete them. Nothing to configure.
+Task list and kill tracker
+--------------------------
+After starting, two icons in RuneLite's sidebar are this server's own:
+- "Task Tracker" lists the league's tasks and ticks them off as you complete them.
+- The blue circle with a white sword is the kill tracker: every monster you've killed,
+  bosses first, with a search box. It needs Tailscale on, like the game.
+Nothing to configure.
 
 If it doesn't work
 ------------------
@@ -62,8 +65,11 @@ What is in here
 ---------------
 rsprox\        RSProx 1.0.5 (MIT licence, rsprox\LICENSE-RSProx.txt), the tool that
                connects RuneLite to a private server
-plugins\       the task list plugin, "TSPS League Tasks": Tasks Tracker (BSD 2-Clause,
-               plugins\LICENSE-TasksTracker.txt) built with the server's own task list
+plugins\       the server's own RuneLite plugins, which start.cmd adds each time:
+               "TSPS League Tasks" (the task list): Tasks Tracker (BSD 2-Clause,
+               plugins\LICENSE-TasksTracker.txt) built with the server's own task list;
+               "TSPS Companion": the kill tracker and a crest on prestiged skills.
+               Don't also install Tasks Tracker from the Plugin Hub.
 launch\        the small program start.cmd runs (source in launch\src)
 config\        two small settings files for the game client
 gateway-modulus.txt   the server's public login key (not a secret)

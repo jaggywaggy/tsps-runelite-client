@@ -48,11 +48,16 @@ Both give the same ready-to-run folder, with the server's address already filled
    other name is answered with "Invalid username or password".
 6. To stop, close RuneLite. The black window closes by itself.
 
-## Task list
+## Task list and kill tracker
 
 After starting, open the **Task Tracker** icon in RuneLite's sidebar. It lists the league's
 tasks and ticks them off as you complete them. Nothing to configure. (It is "TSPS League
 Tasks" in RuneLite's plugin list, on by default.)
+
+The **blue circle with a white sword** in the sidebar is the kill tracker: every monster
+you've killed, bosses first, with a search box. It also draws a crest on skills you've
+prestiged. It reads the server over Tailscale, so keep Tailscale on, like for the game. (It
+is "TSPS Companion" in RuneLite's plugin list.)
 
 ## What works in RuneLite, and what doesn't
 
@@ -98,7 +103,7 @@ turn it off in RuneLite's plugin list.
 | `gateway-modulus.txt` | the server's public login key (not a secret) |
 | `config/` | two small settings files for the game client |
 | `launch/` | the small program `start.cmd` runs (`classes/`, source in `src/`) |
-| `plugins/` | the task list plugin, "TSPS League Tasks": the Plugin Hub's Tasks Tracker (<https://github.com/osrs-reldo/tasks-tracker-plugin>, BSD 2-Clause, `plugins/LICENSE-TasksTracker.txt`) built with the server's own task list; `start.cmd` copies it into `home/` at each start |
+| `plugins/` | the server's RuneLite plugins, which `start.cmd` copies into `home/` at each start: the task list, "TSPS League Tasks" (`tsps-tasktracker.jar`: the Plugin Hub's Tasks Tracker, <https://github.com/osrs-reldo/tasks-tracker-plugin>, BSD 2-Clause, `plugins/LICENSE-TasksTracker.txt`, built with the server's own task list), and the kill tracker and prestige crest, "TSPS Companion" (`tsps-companion.jar`) |
 | `rsprox/` | RSProx 1.0.5 (MIT licence, `rsprox/LICENSE-RSProx.txt`), the tool that connects RuneLite to a private server |
 | `home/` | created on first start: RuneLite's own files for this server (not in git) |
 | `owner-tools/` | **not needed to play**: see below |
