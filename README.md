@@ -33,6 +33,20 @@ Both give the same ready-to-run folder, with the server's address already filled
 2. Accept the device-share invitation link the server's owner sends you.
 3. Make sure Tailscale is connected whenever you play.
 
+## Updating to a new version
+
+When the owner says there's a new version (December 2026: the server moved to a newer game
+version, so the old folder can no longer log in):
+
+1. Close RuneLite.
+2. Download the new `tsps-runelite-client.zip` from [Releases](../../releases/latest) and unzip
+   it to a new folder.
+3. Move the `home` folder from your old folder into the new one. That keeps your RuneLite
+   settings, plugins and layout.
+4. Double-click `start.cmd` in the new folder. The first start downloads the new RuneLite and
+   game files again, a few minutes in all.
+5. Delete the old folder once it works.
+
 ## Play
 
 1. Double-click `start.cmd`. A black window opens and stays open while you play.
@@ -104,7 +118,7 @@ turn it off in RuneLite's plugin list.
 | `config/` | two small settings files for the game client |
 | `launch/` | the small program `start.cmd` runs (`classes/`, source in `src/`) |
 | `plugins/` | the server's RuneLite plugins, which `start.cmd` copies into `home/` at each start: the task list, "TSPS League Tasks" (`tsps-tasktracker.jar`: the Plugin Hub's Tasks Tracker, <https://github.com/osrs-reldo/tasks-tracker-plugin>, BSD 2-Clause, `plugins/LICENSE-TasksTracker.txt`, built with the server's own task list), and the kill tracker and prestige crest, "TSPS Companion" (`tsps-companion.jar`) |
-| `rsprox/` | RSProx 1.0.5 (MIT licence, `rsprox/LICENSE-RSProx.txt`), the tool that connects RuneLite to a private server |
+| `rsprox/` | RSProx 1.0.6 (MIT licence, `rsprox/LICENSE-RSProx.txt`), the tool that connects RuneLite to a private server |
 | `home/` | created on first start: RuneLite's own files for this server (not in git) |
 | `owner-tools/` | **not needed to play**: see below |
 

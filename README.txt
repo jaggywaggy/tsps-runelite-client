@@ -16,6 +16,18 @@ Set up (once)
 4. server-host.txt already holds the server's address: leave it alone unless your
    friend tells you the address changed. Change nothing else in this folder.
 
+Updating to a new version
+-------------------------
+When your friend says there's a new version (December 2026: the server moved to a newer
+game version, so the old folder can no longer log in):
+1. Close RuneLite.
+2. Download the new tsps-runelite-client.zip and unzip it to a new folder.
+3. Move the "home" folder from your old folder into the new one. That keeps your RuneLite
+   settings, plugins and layout.
+4. Double-click start.cmd in the new folder. The first start downloads the new RuneLite
+   and game files again, a few minutes in all.
+5. Delete the old folder once it works.
+
 Play
 ----
 1. Double-click start.cmd. A black window opens and stays open while you play.
@@ -63,7 +75,7 @@ can turn it off in RuneLite's plugin list.
 
 What is in here
 ---------------
-rsprox\        RSProx 1.0.5 (MIT licence, rsprox\LICENSE-RSProx.txt), the tool that
+rsprox\        RSProx 1.0.6 (MIT licence, rsprox\LICENSE-RSProx.txt), the tool that
                connects RuneLite to a private server
 plugins\       the server's own RuneLite plugins, which start.cmd adds each time:
                "TSPS League Tasks" (the task list): Tasks Tracker (BSD 2-Clause,

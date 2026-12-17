@@ -89,7 +89,7 @@ public final class FriendLaunch {
         String yaml = "config:\n"
             + "  - name: " + TARGET + "\n"
             + "    jav_config_url: " + origin + "/gateway/jav_config.ws\n"
-            + "    revision: 242.1\n"
+            + "    revision: 243.1\n"
             + "    game_server_port: " + gamePort + "\n"
             + "    modulus: " + modulus + "\n";
         Files.writeString(rsproxHome.resolve("proxy-targets.yaml"), yaml, StandardCharsets.US_ASCII);
