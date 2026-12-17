@@ -122,7 +122,7 @@ $yaml = @"
 config:
   - name: tsps
     jav_config_url: http://127.0.0.1:43594/gateway/jav_config.ws
-    revision: 242.1
+    revision: 243.1
     game_server_port: 43595
     modulus: $modulus
 "@
@@ -163,6 +163,18 @@ if ($NoTaskTracker) {
     Write-Host "TSPS League Tasks plugin side-loaded (the task list icon in RuneLite's sidebar)."
 } else {
     Write-Host "TSPS League Tasks plugin not built (tasktracker-plugin\gradlew.bat build): starting without it."
+}
+
+# 8. The TSPS Companion plugin (companion-plugin: the kill tracker panel and the prestige crest),
+# side-loaded the same way. The friend's folder carries the same jar (tsps-runelite-friend\plugins).
+$installedCompanion = Join-Path $sideload "tsps-companion.jar"
+$builtCompanion = Join-Path $Here "companion-plugin\build\libs\tsps-companion-1.0.jar"
+if (Test-Path $builtCompanion) {
+    New-Item -ItemType Directory -Force $sideload | Out-Null
+    Copy-Item -Force $builtCompanion $installedCompanion
+    Write-Host "TSPS Companion plugin side-loaded (the kill tracker icon in RuneLite's sidebar)."
+} else {
+    Write-Host "TSPS Companion plugin not built (companion-plugin\gradlew.bat build): starting without it."
 }
 
 if ($Gui) {

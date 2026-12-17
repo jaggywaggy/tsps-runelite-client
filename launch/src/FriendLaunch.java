@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * Starts RuneLite (through RSProx 1.0.5, without its window) against a friend's tsps server
+ * Starts RuneLite (through RSProx 1.0.6, without its window) against a friend's tsps server
  * somewhere else on the internet. Starts no server of its own.
  *
  * The host comes from server-host.txt and the server's public login key from gateway-modulus.txt,
@@ -126,11 +126,14 @@ public final class FriendLaunch {
         int port = service.allocatePort();
         ProxyTarget target = service.initializeHttpServer(port);
         System.out.println("[friend-launch] starting RuneLite (the first start downloads RuneLite and the game files: a few minutes)");
+        java.time.Instant launchedAt = java.time.Instant.now().minusSeconds(1);
         service.launchRuneLiteClient(new QuietMonitor(), null, port, target);
 
         // Wait for every child process (the RuneLite launcher and the client it starts) to exit.
         Thread.sleep(5000);
-        while (ProcessHandle.current().descendants().anyMatch(ProcessHandle::isAlive)) {
+        // RSProx 1.0.6 no longer starts RuneLite as our child: also wait on the processes RSProx
+        // tracks itself (its `processes` map), or it would be shut down, client and all, at once.
+        while (ProcessHandle.current().descendants().anyMatch(ProcessHandle::isAlive) || rsproxClientAlive(service) || newJavaAlive(launchedAt)) {
             Thread.sleep(1000);
         }
         System.out.println("[friend-launch] RuneLite closed");
@@ -215,6 +218,35 @@ public final class FriendLaunch {
         System.err.println();
         System.err.println("[friend-launch] " + message);
         System.exit(2);
+    }
+
+    /**
+     * Whether a Java process started since the launch (RuneLite's launcher or client) is alive. RSProx 1.0.6
+     * starts RuneLite outside our process tree, and Java can't read other processes' command lines on
+     * Windows, so any java.exe/javaw.exe newer than the launch counts (the gateway and server are older).
+     */
+    private static boolean newJavaAlive(java.time.Instant since) {
+        long self = ProcessHandle.current().pid();
+        return ProcessHandle.allProcesses().anyMatch(p -> p.pid() != self && p.isAlive()
+            && p.info().command().map(c -> { String n = c.toLowerCase(); return n.endsWith("java.exe") || n.endsWith("javaw.exe"); }).orElse(false)
+            && p.info().startInstant().map(t -> t.isAfter(since)).orElse(false));
+    }
+
+    /** Whether a process RSProx launched (its private `processes` map: port to the client's handles) is alive. */
+    private static boolean rsproxClientAlive(ProxyService service) {
+        try {
+            java.lang.reflect.Field field = ProxyService.class.getDeclaredField("processes");
+            field.setAccessible(true);
+            java.util.Map<?, ?> map = (java.util.Map<?, ?>) field.get(service);
+            for (Object handles : map.values()) {
+                for (Object handle : (java.util.List<?>) handles) {
+                    if (handle instanceof ProcessHandle h && h.isAlive()) return true;
+                }
+            }
+            return false;
+        } catch (ReflectiveOperationException e) {
+            return service.hasAliveProcesses();
+        }
     }
 
     private static final class QuietMonitor implements SessionMonitor<BinaryHeader> {
